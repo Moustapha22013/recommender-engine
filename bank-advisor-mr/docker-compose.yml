@@ -1,0 +1,57 @@
+services:
+
+  # ── 1. LiveKit Server (self-hosted, free, open-source) ──────────────────────
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit-server
+    ports:
+      - "7880:7880"       # HTTP / WebSocket API
+      - "7881:7881"       # RTC TCP
+      - "7882:7882/udp"   # RTC UDP (audio/video)
+    environment:
+      LIVEKIT_KEYS: "devkey: devsecret"
+    command: --dev --bind 0.0.0.0
+    restart: unless-stopped
+
+  # ── 2. Whisper STT (local, free, OpenAI-compatible API) ─────────────────────
+  whisper:
+    image: fedirz/faster-whisper-server:latest-cpu
+    container_name: whisper-stt
+    ports:
+      - "8880:8000"
+    environment:
+      - WHISPER__MODEL=Systran/faster-whisper-small   # small=good accuracy, fast on CPU
+      - WHISPER__LANGUAGE=                            # empty = auto-detect Arabic/French/English
+    restart: unless-stopped
+    volumes:
+      - whisper-cache:/root/.cache/huggingface
+
+  # ── 3. Kokoro TTS (local, free, OpenAI-compatible API) ──────────────────────
+  tts:
+    image: ghcr.io/matatonic/openedai-speech:latest
+    container_name: kokoro-tts
+    ports:
+      - "8881:8000"
+    environment:
+      - TTS_HOME=/data/tts
+    volumes:
+      - tts-models:/data/tts
+    restart: unless-stopped
+
+  # ── 4. FastAPI Recommender ──────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bank-backend
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./projects/datasets:/app/datasets
+    environment:
+      - DATA_PATH=/app/datasets/banque-mr-reviews.csv
+    restart: unless-stopped
+
+volumes:
+  whisper-cache:
+  tts-models:

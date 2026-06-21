@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -l preview-9781638353980_A42041700.epub)",
+      "Bash(awk '-F|' '{for\\(i=1;i<=NF;i++\\) print i, $i}')",
+      "Bash(python3 -c ' *)",
+      "Bash(python3.12 -c \"import pandas; print\\(pandas.__version__\\)\")",
+      "Bash(PYTHONPATH=/home/moustapha/.local/lib/python3.12/site-packages python3.12 -c ' *)",
+      "Bash(/home/moustapha/anaconda3/bin/python3.12 -c ' *)",
+      "Bash(/home/moustapha/.venvs/mlops/bin/python -c \"import pandas; print\\('pandas:', pandas.__version__\\); import numpy; print\\('numpy:', numpy.__version__\\)\")",
+      "Bash(/home/moustapha/Mlops/.venv/bin/python -c \"import pandas; print\\('pandas ok'\\)\")",
+      "Bash(awk -F, 'NR>1 {print $1}' /home/moustapha/Recommender-Engine/projects/datasets/banque-mr-reviews.csv)",
+      "Bash(grep -v '^[[:space:]]*$')",
+      "Bash(unzip -o /home/moustapha/Recommender-Engine/books/preview-9781638353980_A42041700.epub \"OEBPS/OEBPS/Text/*.html\" -d epub2)"
+    ]
+  }
+}

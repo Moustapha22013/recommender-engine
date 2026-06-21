@@ -1,0 +1,6 @@
+livekit-agents[openai,groq,elevenlabs,silero]
+livekit-plugins-openai
+livekit-plugins-groq
+livekit-plugins-elevenlabs
+python-dotenv
+httpx

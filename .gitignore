@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.env
+.env
+
+# Node
+node_modules/
+.next/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker volumes
+whisper-cache/
+tts-models/
+
+# Large data files — over GitHub 100MB limit
+tp2/rating.csv
+tp2/anime.csv
+tp3/implicit-data/item_properties_part1.csv
+tp3/implicit-data/item_properties_part2.csv
+tp3/implicit-data/events.csv
+tp2/ml-100k/
+
+# Other binary/archive
+*.zip
+*.tar.gz
+*.epub
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+nohup.out
+
+# IDE
+.idea/
+*.swp
